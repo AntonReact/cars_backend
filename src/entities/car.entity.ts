@@ -1,9 +1,10 @@
 import { Entity, Column, PrimaryGeneratedColumn, JoinColumn, BaseEntity, ManyToMany, ManyToOne, JoinTable } from 'typeorm';
-import { Owner } from '../owner/owner.entity';
-import { Manufacturer } from '../manufacturer/manufacturer.entity';
+import { Owner } from './owner.entity';
+import { Manufacturer } from './manufacturer.entity';
 
 @Entity('cars')
 export class Car extends BaseEntity {
+
   @PrimaryGeneratedColumn()
   id: Number;
 

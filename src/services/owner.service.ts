@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Owner } from './owner.entity';
+import { Owner } from '../entities/owner.entity';
 import { AppService } from '../app.service';
 
 @Injectable()

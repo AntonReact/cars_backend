@@ -1,14 +1,18 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ScheduleModule } from '@nestjs/schedule';
-import { Car } from './car/car.entity';
-import { Manufacturer } from './manufacturer/manufacturer.entity';
-import { Owner } from './owner/owner.entity';
-import { CarModule } from './car/car.module';
-import { ManufacturerModule } from './manufacturer/manufacturer.module';
-import { OwnerModule } from './owner/owner.module';
-import { DiscountModule } from './discount/discount.module';
-import { Discount } from './discount/discount.entity';
+
+import { Car } from './entities/car.entity';
+import { Manufacturer } from './entities/manufacturer.entity';
+import { Owner } from './entities/owner.entity';
+
+import { CarService } from './services/car.service';
+import { OwnerService } from './services/owner.service';
+import { ManufacturerService } from './services/manufacturer.service';
+
+import CarController from './controllers/car.controller';
+import OwnerController from './controllers/owner.controller';
+import ManufacturerController from './controllers/manufacturer.controller';
 
 const config:any = {
   type: "mysql",
@@ -17,18 +21,29 @@ const config:any = {
   username: "root",
   password: "password",
   database: "cars",
-  entities: [Car, Manufacturer, Owner, Discount],
+  entities: [Car, Manufacturer, Owner],
   synchronize: true
 }
 
-const customModules = [
-  CarModule,
-  ManufacturerModule,
-  OwnerModule,
-  DiscountModule
+const imports = [
+  TypeOrmModule.forRoot(config),
+  ScheduleModule.forRoot(),
+  TypeOrmModule.forFeature([Car]),
+  TypeOrmModule.forFeature([Owner]),
+  TypeOrmModule.forFeature([Manufacturer])
 ]
 
-@Module({
-  imports: [TypeOrmModule.forRoot(config), ScheduleModule.forRoot(), ...customModules]
-})
+const providers = [
+  CarService,
+  OwnerService,
+  ManufacturerService
+]
+
+const controllers = [
+  CarController,
+  OwnerController,
+  ManufacturerController
+]
+
+@Module({ imports, providers, controllers })
 export class AppModule {}

@@ -1,8 +1,8 @@
 import { Controller } from '@nestjs/common';
 import { ApiTags, ApiOkResponse } from '@nestjs/swagger';
 import { Get, Post, Body, Query, Delete, Put } from '@nestjs/common';
-import { OwnerService } from './owner.service';
-import { OwnerDto } from './owner.dto';
+import { OwnerService } from '../services/owner.service';
+import { OwnerDto } from '../dto/owner.dto';
 
 @ApiTags('Owners')
 @Controller('owners')

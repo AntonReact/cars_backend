@@ -1,8 +1,8 @@
 import { Controller } from '@nestjs/common';
 import { ApiTags, ApiOkResponse } from '@nestjs/swagger';
 import { Get, Post, Body, Query, Delete, Put } from '@nestjs/common';
-import { ManufacturerService } from './manufacturer.service';
-import { ManufacturerDto } from './manufacturer.dto';
+import { ManufacturerService } from '../services/manufacturer.service';
+import { ManufacturerDto } from '../dto/manufacturer.dto';
 
 @ApiTags('Manufacturers')
 @Controller('manufacturers')

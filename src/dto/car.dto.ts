@@ -1,4 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
+import { IsNotEmpty, IsInt, IsArray, IsDate, ValidateNested } from 'class-validator';
 
 export class CarDto {
 
@@ -6,14 +7,22 @@ export class CarDto {
   id?: String
 
   @ApiProperty()
-  manufacturer?: Number
+  @IsNotEmpty()
+  @IsInt()
+  manufacturer: Number
 
   @ApiProperty()
+  @IsNotEmpty()
+  @IsInt()
   price?: Number
 
   @ApiProperty()
+  @IsNotEmpty()
+  @IsDate()
   firstRegistrationDate?: Date
 
   @ApiProperty()
+  @IsNotEmpty()
+  @IsArray()
   owners?: Number[]
 }

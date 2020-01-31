@@ -3,13 +3,13 @@ import { INestApplication } from '@nestjs/common';
 
 import { AppModule } from './app.module';
 
-import CarController from './car/car.controller';
-import OwnerController from './owner/owner.controller';
-import ManufacturerController from './manufacturer/manufacturer.controller';
+import CarController from './controllers/car.controller';
+import OwnerController from './controllers/owner.controller';
+import ManufacturerController from './controllers/manufacturer.controller';
 
-import { CarDto } from './car/car.dto';
-import { OwnerDto } from './owner/owner.dto';
-import { ManufacturerDto } from './manufacturer/manufacturer.dto';
+import { CarDto } from './dto/car.dto';
+import { OwnerDto } from './dto/owner.dto';
+import { ManufacturerDto } from './dto/manufacturer.dto';
 
 const newCar:CarDto = {
   price: 15000,

@@ -1,10 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { CarDto } from './car/car.dto';
-import { ManufacturerDto } from './manufacturer/manufacturer.dto';
-import { OwnerDto } from './owner/owner.dto';
-import { DiscountDto } from './discount/discount.dto';
+import { CarDto } from './dto/car.dto';
+import { ManufacturerDto } from './dto/manufacturer.dto';
+import { OwnerDto } from './dto/owner.dto';
 
-type payloadType = OwnerDto | ManufacturerDto | CarDto | DiscountDto
+type payloadType = OwnerDto | ManufacturerDto | CarDto
 
 @Injectable()
 export class AppService {
@@ -19,8 +18,8 @@ export class AppService {
   }
 
   async create(payload: payloadType) {
-    const newCar = this.Entity.create(payload);
-    return await this.Entity.save(newCar);
+    const newItem = this.Entity.create(payload);
+    return await this.Entity.save(newItem);
   }
 
   async update(id: String, payload: payloadType) {
