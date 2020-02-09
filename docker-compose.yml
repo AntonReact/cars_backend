@@ -1,0 +1,29 @@
+version: "3"
+services:
+
+  db:
+    image: mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: 'cars'
+      MYSQL_USER: 'root'
+      MYSQL_PASSWORD: 'password'
+      MYSQL_ROOT_PASSWORD: 'password'
+    ports:
+      - '3306:3306'
+    expose:
+      - '3306'
+    volumes:
+      - cars-db:/var/lib/mysql
+
+  server:
+    container_name: server
+    restart: always
+    build: ./backend
+    volumes:
+      - ./backend:/app/backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  cars-db:
